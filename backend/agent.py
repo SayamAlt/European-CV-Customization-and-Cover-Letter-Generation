@@ -44,6 +44,7 @@ _COUNTRY_DISPLAY_NAMES = {
     "denmark": "Denmark",
     "finland": "Finland",
     "norway": "Norway",
+    "india": "India",
 }
 _COUNTRY_FLAGS = {
     "germany": "🇩🇪",
@@ -56,6 +57,7 @@ _COUNTRY_FLAGS = {
     "denmark": "🇩🇰",
     "finland": "🇫🇮",
     "norway": "🇳🇴",
+    "india": "🇮🇳",
 }
 
 # One accent color per country for the rendered CV PDF. Deliberately NOT
@@ -71,7 +73,9 @@ _COUNTRY_FLAGS = {
 # Denmark, a cool slate blue-grey for Finland (distinct from
 # Sweden's navy, nodding to Finnish design minimalism), and a muted
 # fjord green for Norway, distinct from the UK/Ireland greens and
-# Netherlands petrol.
+# Netherlands petrol, and a muted plum/indigo for India — distinct
+# from every other hue here and deliberately not the flag's literal
+# saffron/green, which would read as political on a CV.
 _COUNTRY_ACCENT = {
     "germany": "#1F4E79",
     "austria": "#7A2E3D",
@@ -83,6 +87,7 @@ _COUNTRY_ACCENT = {
     "denmark": "#B1543F",
     "finland": "#4B5D67",
     "norway": "#2E4B3F",
+    "india": "#5B3A70",
 }
 _DEFAULT_ACCENT = "#1F4E79"
 
@@ -329,6 +334,7 @@ _COUNTRY_CV_NOTES = {
     "denmark": "Keep it concise (1-2 pages) and direct, reflecting Denmark's flat, informal, non-hierarchical workplace culture; lead with concrete, quantified results over formal titles or self-promotion.",
     "finland": "Keep it concise (1-2 pages), modest, and matter-of-fact; Finnish employers value understatement and directness, so let quantified results speak rather than self-promotional language.",
     "norway": "Keep it concise (1-2 pages), direct, and egalitarian in tone; Norwegian employers value flat hierarchy and understated competence over self-promotion, so let quantified results carry the weight.",
+    "india": "Keep it concise (1-2 pages) and skills-first; Indian tech/data hiring is increasingly ATS-driven and keyword-heavy, so lead with concrete, quantified achievements and exact tool/technology names from the JD. The candidate is already based in India, so frame this as a local, immediately-available candidate rather than someone relocating.",
 }
 _DEFAULT_CV_NOTE = "Follow concise, ATS-first, achievement-driven international CV conventions."
 
@@ -349,6 +355,7 @@ _COUNTRY_CL_NOTES = {
     "denmark": "Keep the tone warm, informal, and direct, reflecting Denmark's flat, non-hierarchical workplace culture; avoid overly formal or self-promotional language.",
     "finland": "Keep the tone modest, direct, and understated, reflecting Finnish workplace culture; avoid overt self-promotion or flattery.",
     "norway": "Keep the tone direct, modest, and egalitarian, reflecting Norway's flat, non-hierarchical workplace culture; avoid overt self-promotion or flattery.",
+    "india": "Keep the tone professional, respectful, and warm, slightly more formal than casual Western startup tone but never stiff; the candidate already lives locally and is immediately available, so do not mention relocation or visa sponsorship.",
 }
 _DEFAULT_CL_NOTE = "Keep the tone professional, warm, and genuinely human."
 
