@@ -365,12 +365,22 @@ function hideResult() {
 async function extractJDText() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return new Promise((resolve, reject) => {
+    // allFrames: true — some job boards (e.g. onlyfy.jobs) render the actual
+    // job description inside a same-origin <iframe> rather than the top
+    // document, so the top frame alone has almost no text. Collecting every
+    // frame and keeping the longest result picks up the iframe's content
+    // while still working unchanged on sites with no iframe at all.
     chrome.scripting.executeScript(
-      { target: { tabId: tab.id }, files: ['content.js'] },
+      { target: { tabId: tab.id, allFrames: true }, files: ['content.js'] },
       (results) => {
         if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
-        else if (!results || !results[0]) reject(new Error("Could not extract text from this page."));
-        else resolve(results[0].result);
+        else if (!results || !results.length) reject(new Error("Could not extract text from this page."));
+        else {
+          const longest = results
+            .map(r => r.result || '')
+            .reduce((a, b) => (b.length > a.length ? b : a), '');
+          resolve(longest);
+        }
       }
     );
   });
