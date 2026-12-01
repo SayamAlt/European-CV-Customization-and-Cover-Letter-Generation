@@ -317,6 +317,35 @@ _CV_NORMS_DIRECTIVE = (
     "older national tradition that may still exist."
 )
 
+# Shared wording-style rules applied to every generated document (CV and
+# cover letter, every country). Kept in one place so the two prompts can
+# never drift apart on tone, and so a future country only needs its own
+# cultural note (see _COUNTRY_CV_NOTES / _COUNTRY_CL_NOTES above) layered
+# on top of these universal rules rather than restating them.
+_HUMAN_LANGUAGE_RULES = (
+    "STRICT WRITING STYLE RULES, apply to every word you write:\n"
+    "   - NEVER use an em dash or en dash character. If a sentence wants one, "
+    "use a comma or split it into two short sentences instead.\n"
+    "   - Use plain, everyday words. Avoid complex, fancy, or overly formal "
+    "vocabulary. Prefer short, common words over long or technical-sounding ones.\n"
+    "   - Avoid stock AI phrasing and buzzwords entirely: words like delve, "
+    "furthermore, moreover, robust, leverage, utilize, boast, paramount, "
+    "tapestry, landscape, realm, elevate, seamless, unleash, game-changer, "
+    "cutting-edge, synergy, holistic, dynamic individual, passionate about, "
+    "I am excited to, I believe I would be a great fit, in today's fast-paced "
+    "world. Use a simple everyday word instead (e.g. use, use, use, claim, "
+    "most important).\n"
+    "   - Vary sentence length naturally, the way a real person writes. Do not "
+    "make every sentence the same length or start several sentences the same way.\n"
+    "   - The tone throughout must be polite, humble, respectful, and genuinely "
+    "warm, while still being confident, clear, and impactful. Never boastful "
+    "or arrogant.\n"
+    "   - The result must read as written by a real human being, not by an AI "
+    "system or any AI writing tool, and must not trip AI-content detectors. "
+    "If any phrase sounds like something an AI would typically write, rewrite it "
+    "in plainer, more personal words."
+)
+
 # Light, current (as of this pipeline's 2026 build) per-market notes on top
 # of the universal norms above — length expectations and emphasis differ
 # enough by country that one blanket instruction undersells the nuance.
@@ -463,7 +492,9 @@ def _tailor_and_render_cv(requirements: str, jd_text: str, base_cv_md: str, coun
     # tail, cutting input cost and latency on the bulk of the prompt.
     prompt = PromptTemplate.from_template(
         "You are an expert career coach tailoring a CV for the {country} job market to a "
-        "specific job description.\n\n"
+        "specific job description. The result must meet world-class professional standards "
+        "for that market, the kind of CV a top local recruiter would call excellent, not just "
+        "acceptable.\n\n"
         + _country_cv_guidance(country_slug) + "\n\n"
         "Your task:\n"
         "1. Write a new 2-5 word professional headline (the line directly under the "
@@ -485,7 +516,8 @@ def _tailor_and_render_cv(requirements: str, jd_text: str, base_cv_md: str, coun
         "wording and emphasis to the JD, do not claim an unrelated profession.\n"
         "6. Do NOT change company names, dates, locations, or the role titles inside each past "
         "work experience entry — only the headline (item 1), profile text, and bullet wording "
-        "change.\n\n"
+        "change.\n"
+        "7. " + _HUMAN_LANGUAGE_RULES + "\n\n"
         "Here is the candidate's current professional headline:\n{title}\n\n"
         "Here is the candidate's current profile summary:\n{summary}\n\n"
         "Here are the candidate's work experience entries with their original bullet points:\n{jobs_summary}\n\n"
@@ -502,11 +534,11 @@ def _tailor_and_render_cv(requirements: str, jd_text: str, base_cv_md: str, coun
         "country": country_name,
     })
 
-    data["title"] = tailored.title
-    data["summary"] = tailored.profile
+    data["title"] = _strip_dashes(tailored.title)
+    data["summary"] = _strip_dashes(tailored.profile)
     for i, job in enumerate(data["experience"]):
         if i < len(tailored.experience) and tailored.experience[i].bullets:
-            job["bullets"] = tailored.experience[i].bullets
+            job["bullets"] = [_strip_dashes(b) for b in tailored.experience[i].bullets]
 
     return render_cv_pdf(data, country_slug)
 
@@ -522,6 +554,18 @@ _CODE_FENCE_RE = re.compile(r"^```[a-zA-Z]*\s*\n|\n?```\s*$", re.MULTILINE)
 def _strip_code_fences(text: str) -> str:
     """Defensively remove any ``` fences the model wraps around HTML output."""
     return _CODE_FENCE_RE.sub("", text.strip()).strip()
+
+_DASH_CHARS_RE = re.compile(r"\s*[–—]\s*")
+_DOUBLE_COMMA_RE = re.compile(r",\s*,")
+
+def _strip_dashes(text: str) -> str:
+    """Belt-and-braces backstop for the 'no em/en dash' prompt rule — an LLM
+    occasionally slips one in despite the instruction, so every piece of
+    generated prose is swept here too before it reaches the rendered
+    document. Collapses a dash into a comma rather than deleting it, so the
+    surrounding sentence still reads naturally."""
+    cleaned = _DASH_CHARS_RE.sub(", ", text)
+    return _DOUBLE_COMMA_RE.sub(",", cleaned)
 
 def _candidate_facts(base_cv_md: str) -> str:
     """Builds the single authoritative fact sheet the cover letter LLM is
@@ -581,10 +625,12 @@ def _render_cl_paragraph(paragraph: str) -> str:
     return _CL_BOLD_RE.sub(r"<strong>\1</strong>", escaped)
 
 def _assemble_cover_letter_html(base_cl_html: str, content: CoverLetterContent, country_name: str) -> str:
-    role_line = f"Hiring Team &mdash; {_esc(content.role_title)}, {_esc(country_name)}"
+    # Plain commas, not em dashes, as separators here — see the matching
+    # note in render_cv_html above.
+    role_line = f"Hiring Team, {_esc(content.role_title)}, {_esc(country_name)}"
     re_line = f"Re: {_esc(content.role_title)}"
     if content.team_or_department:
-        re_line += f" &mdash; {_esc(content.team_or_department)}"
+        re_line += f", {_esc(content.team_or_department)}"
     if content.requisition:
         re_line += f" (Req. #{_esc(content.requisition)})"
     body_html = "\n\n    ".join(
@@ -609,7 +655,8 @@ def write_cover_letter(state: AgentState):
     prompt = PromptTemplate.from_template(
         "You are writing the BODY of a highly targeted cover letter for a job posting in "
         "{country}. Your goal is to produce content that feels genuinely written by a "
-        "thoughtful, motivated candidate and not by an AI.\n\n"
+        "thoughtful, motivated candidate and not by an AI, and that meets the world-class "
+        "professional writing standard a top local recruiter in {country} would expect.\n\n"
         "Your task:\n"
         "1. Tailor the content completely to the job requirements given below.\n"
         "2. Write 4 to 5 well-developed paragraphs (not 2 to 3 short ones). Each paragraph "
@@ -622,13 +669,10 @@ def write_cover_letter(state: AgentState):
         "states one), and team/department (only if the JD states one) from the full "
         "original job description below, never from the reference letter - its company "
         "and role are from a DIFFERENT, unrelated past application.\n"
-        "4. STRICT LANGUAGE RULES:\n"
-        "   - NEVER use em dashes or en dashes. Replace with a comma or rewrite the sentence.\n"
-        "   - Use simple, everyday language only. No complex or overly formal words.\n"
+        "4. " + _HUMAN_LANGUAGE_RULES + "\n"
         "   - Write like a real person who genuinely wants this specific job.\n"
         "   - Be concrete: reference multiple real achievements from the candidate facts below "
         "that map to this role, with specifics (numbers, tools, outcomes).\n"
-        "   - Avoid filler phrases like 'I am excited to apply' or 'I believe I would be a great fit'.\n"
         "5. ZERO-HALLUCINATION RULE, highest priority, overrides every other instruction: "
         "the ONLY facts about the candidate you may state (companies, roles, metrics, degrees, "
         "certifications, publications, and critically LANGUAGES) are the ones listed verbatim "
@@ -657,6 +701,11 @@ def write_cover_letter(state: AgentState):
         "country": country_name,
         "country_note": _country_cl_guidance(country_slug),
     })
+    content.company = _strip_dashes(content.company)
+    content.role_title = _strip_dashes(content.role_title)
+    if content.team_or_department:
+        content.team_or_department = _strip_dashes(content.team_or_department)
+    content.paragraphs = [_strip_dashes(p) for p in content.paragraphs]
     html = _assemble_cover_letter_html(state["base_cl"], content, country_name)
     # {{TODAY}} is already baked into every template's date div verbatim —
     # nothing to substitute here. The cached result (see process_cover_letter)
@@ -919,16 +968,19 @@ def render_cv_html(data: dict, scale: float = 1.0, country: str = "germany") -> 
         for cat, items in data["skills"].items()
     )
 
+    # Plain commas, not em dashes, as separators here — the whole document
+    # (template-assembled parts included, not just LLM prose) must contain
+    # zero em/en dash characters.
     lang_html = "&nbsp;&nbsp;&nbsp;&nbsp;".join(
-        f"<strong>{_esc(name)}</strong> &mdash; {_esc(level)}" for name, level in data["languages"]
+        f"<strong>{_esc(name)}</strong>, {_esc(level)}" for name, level in data["languages"]
     )
 
     certs_html = "".join(
-        f"<li><strong>{_esc(name)}</strong> &mdash; {_esc(org)}</li>" for name, org in data["certificates"]
+        f"<li><strong>{_esc(name)}</strong>, {_esc(org)}</li>" for name, org in data["certificates"]
     )
 
     pubs_html = "".join(
-        f"<li><strong>{_esc(p['title'])}</strong> &mdash; {_esc(p['venue'])}</li>" for p in data["publications"]
+        f"<li><strong>{_esc(p['title'])}</strong>, {_esc(p['venue'])}</li>" for p in data["publications"]
     )
 
     optional_sections = ""

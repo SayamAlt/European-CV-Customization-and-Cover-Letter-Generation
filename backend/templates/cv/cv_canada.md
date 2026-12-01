@@ -14,7 +14,7 @@
 
 ## SUMMARY
 
-Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles in Canada. Authorized to work in Canada under a valid Canadian work permit — no sponsorship required.
+Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles in Canada. Authorized to work in Canada under a valid Canadian work permit, no sponsorship required.
 
 ---
 
@@ -45,7 +45,7 @@ Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Plotly, Data Storytelling, Dash
 
 ## WORK EXPERIENCE
 
-**HyperPulse AI Private Limited** — Noida, Uttar Pradesh, India  
+**HyperPulse AI Private Limited**, Noida, Uttar Pradesh, India  
 *Full Stack AI Engineer (ML Focused)* | Aug 2026 - Present
 
 - Cut LLM token costs by 32% and latency by 38% in doForms' AI chatbot (auto-generates customer forms from chat) via prompt/context caching, fastpath routing, low-cost execution paths, model-routing optimization, batch processing, and a pgvector-backed RAG pipeline with structured outputs.
@@ -53,7 +53,7 @@ Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Plotly, Data Storytelling, Dash
 - Executed COBOL-to-AUDI legacy data migrations for ampliFi Loyalty Solutions Inc. (credit card loyalty, US banking) via Git Bash scripts across customer/transaction datasets, detecting and resolving data-integrity gaps.
 - Ensured PII compliance and financial-data security across migrated ampliFi datasets via Legacy Analyzer COBOL audits; collaborated with UTI and data-migration teams to validate target-platform consistency.
 
-**Mechademy Incorporated** — Delhi, India  
+**Mechademy Incorporated**, Delhi, India  
 *Data Science Intern* | Aug 2023 - Nov 2023
 
 - Developed regression-based ML models for tabular client datasets, improving prediction accuracy by 20% and decision-making reliability.
@@ -61,7 +61,7 @@ Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Plotly, Data Storytelling, Dash
 - Built an automated EDA module cutting initial analysis time by 40%, accelerating insights and project delivery.
 - Implemented an automated analytics pipeline using statistical methods (statsmodels, SciPy) to process 30K+ real-time streaming records/day across dozens of industrial sensors, cutting manual fault-detection effort by ~25% and enabling proactive, reliable analytics.
 
-**ExactSpace Technologies Private Limited** — Bangalore, Karnataka, India  
+**ExactSpace Technologies Private Limited**, Bangalore, Karnataka, India  
 *Data Science Intern* | Jun 2022 - Jul 2023
 
 - Developed a time-series forecasting model for boiler oxygen levels, reducing fuel consumption by 18%.
@@ -73,28 +73,28 @@ Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Plotly, Data Storytelling, Dash
 
 ## EDUCATION
 
-**Humber College** — Toronto, ON, Canada  
-*Postgraduate Diploma – Business Insights & Analytics* | Jan 2024 - Aug 2025
+**Humber College**, Toronto, ON, Canada  
+*Postgraduate Diploma, Business Insights & Analytics* | Jan 2024 - Aug 2025
 
-**Guru Gobind Singh Indraprastha University** — New Delhi, India  
-*Bachelor of Technology – Computer Science Engineering* | Aug 2019 - Aug 2023
+**Guru Gobind Singh Indraprastha University**, New Delhi, India  
+*Bachelor of Technology, Computer Science Engineering* | Aug 2019 - Aug 2023
 
 ---
 
 ## LANGUAGES
 
-English — Fluent
-Hindi — Native
+English, Fluent
+Hindi, Native
 
 ---
 
 ## CERTIFICATIONS
 
-- Google Data Analytics Professional Certificate — Google
-- IBM Data Analyst Professional Certificate — IBM
-- IBM Data Science Professional Certificate — IBM
-- Statistics with Python Specialization — University of Michigan
-- IBM Applied Data Science Specialization — IBM
+- Google Data Analytics Professional Certificate, Google
+- IBM Data Analyst Professional Certificate, IBM
+- IBM Data Science Professional Certificate, IBM
+- Statistics with Python Specialization, University of Michigan
+- IBM Applied Data Science Specialization, IBM
 
 ---
 
