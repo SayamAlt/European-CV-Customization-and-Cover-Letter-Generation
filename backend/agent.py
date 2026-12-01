@@ -213,7 +213,7 @@ def parse_base_cv(md_text: str) -> dict:
         block = block.strip()
         if not block:
             continue
-        m = re.match(r"\*\*(.+?)\*\*\s*—\s*(.+?)\s*\n\*(.+?)\*\s*\|\s*(.+)", block)
+        m = re.match(r"\*\*(.+?)\*\*\s*[,—]\s*(.+?)\s*\n\*(.+?)\*\s*\|\s*(.+)", block)
         bullets = re.findall(r"^-\s+(.+)$", block, re.MULTILINE)
         if m:
             experience.append({
@@ -230,7 +230,7 @@ def parse_base_cv(md_text: str) -> dict:
         block = block.strip()
         if not block:
             continue
-        m = re.match(r"\*\*(.+?)\*\*\s*—\s*(.+?)\s*\n\*(.+?)\*\s*\|\s*(.+)", block)
+        m = re.match(r"\*\*(.+?)\*\*\s*[,—]\s*(.+?)\s*\n\*(.+?)\*\s*\|\s*(.+)", block)
         if m:
             degree = re.sub(r"\s*[–-]\s*", ", ", m.group(3).strip(), count=1)
             education.append({
@@ -243,9 +243,10 @@ def parse_base_cv(md_text: str) -> dict:
 
     languages = []
     for line in _section(md_text, "LANGUAGES").split("\n"):
-        # Supports both "Name — Level" (Fluent/Native, used by most
-        # countries) and "Name: CEFR-code" (Germany's reference format).
-        m = re.match(r"(.+?)\s*[:—]\s*(.+)", line.strip())
+        # Supports "Name, Level" (Fluent/Native, used by most countries),
+        # "Name: CEFR-code" (Germany's reference format), and the older
+        # "Name — Level" form for any file that still uses it.
+        m = re.match(r"(.+?)\s*[:—,]\s*(.+)", line.strip())
         if m:
             languages.append((m.group(1).strip(), m.group(2).strip()))
     data["languages"] = languages
@@ -255,7 +256,7 @@ def parse_base_cv(md_text: str) -> dict:
         line = line.strip().lstrip("- ").strip()
         if not line:
             continue
-        m = re.match(r"(.+?)\s*[:——]\s*(.+)", line)
+        m = re.match(r"(.+?)\s*[:—,]\s*(.+)", line)
         certificates.append((m.group(1).strip(), m.group(2).strip()) if m else (line, ""))
     data["certificates"] = certificates
 
