@@ -47,6 +47,10 @@ _COUNTRY_DISPLAY_NAMES = {
     "india": "India",
     "spain": "Spain",
     "switzerland": "Switzerland",
+    "france": "France",
+    "poland": "Poland",
+    "belgium": "Belgium",
+    "luxembourg": "Luxembourg",
 }
 _COUNTRY_FLAGS = {
     "germany": "🇩🇪",
@@ -62,6 +66,10 @@ _COUNTRY_FLAGS = {
     "india": "🇮🇳",
     "spain": "🇪🇸",
     "switzerland": "🇨🇭",
+    "france": "🇫🇷",
+    "poland": "🇵🇱",
+    "belgium": "🇧🇪",
+    "luxembourg": "🇱🇺",
 }
 
 # One accent color per country for the rendered CV PDF. Deliberately NOT
@@ -98,6 +106,10 @@ _COUNTRY_ACCENT = {
     "india": "#5B3A70",
     "spain": "#8B4A2E",
     "switzerland": "#33475B",
+    "france": "#2E2E35",
+    "poland": "#7D6240",
+    "belgium": "#5A2A4D",
+    "luxembourg": "#55565C",
 }
 _DEFAULT_ACCENT = "#1F4E79"
 
@@ -377,6 +389,10 @@ _COUNTRY_CV_NOTES = {
     "india": "Keep it concise (1-2 pages) and skills-first; Indian tech/data hiring is increasingly ATS-driven and keyword-heavy, so lead with concrete, quantified achievements and exact tool/technology names from the JD. The candidate is already based in India, so frame this as a local, immediately-available candidate rather than someone relocating.",
     "spain": "Keep it concise and skills-first (1-2 pages); Spanish tech/data hiring at multinationals follows the same ATS-first, achievement-driven norms as the rest of the EU, but the profile summary can read a touch warmer and more relational than Nordic understatement, without losing focus on quantified results.",
     "switzerland": "Keep it precise, complete, and meticulously quantified (1-2 pages); Swiss employers expect a high standard of detail and accuracy on every bullet, and value understated competence over self-promotion, similar to German-speaking workplace norms but with even less tolerance for vague or unverified claims.",
+    "france": "Keep it concise and skills-first (1-2 pages); French tech/data hiring at multinationals follows ATS-first, achievement-driven norms, with a profile summary that can read slightly more polished and structured than Nordic bluntness, while staying focused on clear, quantified results.",
+    "poland": "Keep it concise and skills-first (1-2 pages), ATS and keyword-heavy; Polish tech hiring is largely agency and ATS-driven, so lead with concrete, quantified achievements and exact tool names from the job description, similar to UK norms.",
+    "belgium": "Keep it concise, direct, and skills-first (1-2 pages); Belgian tech/data hiring blends Dutch directness with a touch of French-style structure, so stay clear and results-focused without over-explaining.",
+    "luxembourg": "Keep it concise and skills-first (1-2 pages); Luxembourg's workforce is highly international and multilingual, so stay clear, ATS-friendly, and results-focused, since many readers may not be native English speakers.",
 }
 _DEFAULT_CV_NOTE = "Follow concise, ATS-first, achievement-driven international CV conventions."
 
@@ -400,6 +416,10 @@ _COUNTRY_CL_NOTES = {
     "india": "Keep the tone professional, respectful, and warm, slightly more formal than casual Western startup tone but never stiff; the candidate already lives locally and is immediately available, so do not mention relocation or visa sponsorship.",
     "spain": "Keep the tone professional and genuinely warm, leaning slightly more personable and relationship-oriented than Nordic directness, reflecting Spanish workplace culture, while staying concise and results-focused.",
     "switzerland": "Keep the tone precise, professional, and understated, reflecting Swiss workplace culture's emphasis on quality and substance over flattery; modest and matter-of-fact, never boastful, similar to German-speaking norms but slightly more formal and reserved.",
+    "france": "Keep the tone professional, warm, and a touch more polished and structured than UK or Irish informality, reflecting French business culture, while staying clear and friendly rather than stiff.",
+    "poland": "Keep the tone professional, direct, and modest, avoiding overt self-promotion, reflecting Central European practicality, while still staying warm and personable.",
+    "belgium": "Keep the tone professional, warm, and moderately formal, blending Dutch directness with a touch of French-style politeness, matching Belgium's multinational business culture.",
+    "luxembourg": "Keep the tone professional, warm, and clearly written for an international audience, reflecting Luxembourg's highly multinational and multilingual workforce.",
 }
 _DEFAULT_CL_NOTE = "Keep the tone professional, warm, and genuinely human."
 
