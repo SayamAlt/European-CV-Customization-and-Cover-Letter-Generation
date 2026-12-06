@@ -51,10 +51,10 @@ Power BI, Tableau, Matplotlib, Seaborn, ggplot2, Plotly, Data Storytelling, Dash
 **HyperPulse AI Private Limited**, Noida, Uttar Pradesh, India  
 *Full Stack AI Engineer (ML Focused)* | Aug 2026 - Present
 
-- Cut LLM token costs by 32% and latency by 38% in doForms' AI chatbot (auto-generates customer forms from chat) via prompt/context caching, fastpath routing, low-cost execution paths, model-routing optimization, batch processing, and a pgvector-backed RAG pipeline with structured outputs.
-- Built an OCR-based document-ingestion layer on doForms' generation pipeline, enabling form generation directly from uploaded PDFs, scanned images, and Word docs, extending doForms' core product.
-- Executed COBOL-to-AUDI legacy data migrations for ampliFi Loyalty Solutions Inc. (credit card loyalty, US banking) via Git Bash scripts across customer/transaction datasets, detecting and resolving data-integrity gaps.
-- Ensured PII compliance and financial-data security across migrated ampliFi datasets via Legacy Analyzer COBOL audits; collaborated with UTI and data-migration teams to validate target-platform consistency.
+- Cut LLM token costs by 32% and response latency by 38% in doForms' conversational AI form builder (multi-turn chat, 6 operation types, SSE streaming on Google Vertex AI) via 1-hour prompt caching, router prompt compression (145K→14K tokens), grouped generator calls, fastpath routing, and a pgvector-backed RAG pipeline with structured outputs.
+- Built an OCR-based document-ingestion pipeline on Google Vertex AI for doForms, enabling automated form generation from uploaded PDFs, DOCX files, and scanned images; extended the conversational AI form builder with structured document-understanding capabilities.
+- Executed COBOL-to-AUDI legacy data migrations for ampliFi Loyalty Solutions Inc., facilitating financial-data modernization for all major US-based credit card companies and banking institutions via Git Bash scripts across customer/transaction datasets, detecting and resolving data-integrity gaps.
+- Enforced PII compliance and financial-data security across migrated ampliFi datasets via Legacy Analyzer COBOL audits; collaborated with UTI and data-migration teams to validate target-platform consistency and regulatory alignment across migrated financial records.
 
 **Mechademy Incorporated**, Delhi, India  
 *Data Science Intern* | Aug 2023 - Nov 2023
