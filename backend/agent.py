@@ -51,6 +51,11 @@ _COUNTRY_DISPLAY_NAMES = {
     "poland": "Poland",
     "belgium": "Belgium",
     "luxembourg": "Luxembourg",
+    "italy": "Italy",
+    "portugal": "Portugal",
+    "czech_republic": "Czech Republic",
+    "romania": "Romania",
+    "hungary": "Hungary",
 }
 _COUNTRY_FLAGS = {
     "germany": "🇩🇪",
@@ -70,6 +75,11 @@ _COUNTRY_FLAGS = {
     "poland": "🇵🇱",
     "belgium": "🇧🇪",
     "luxembourg": "🇱🇺",
+    "italy": "🇮🇹",
+    "portugal": "🇵🇹",
+    "czech_republic": "🇨🇿",
+    "romania": "🇷🇴",
+    "hungary": "🇭🇺",
 }
 
 # One accent color per country for the rendered CV PDF. Deliberately NOT
@@ -110,6 +120,11 @@ _COUNTRY_ACCENT = {
     "poland": "#7D6240",
     "belgium": "#5A2A4D",
     "luxembourg": "#55565C",
+    "italy": "#5C4B38",
+    "portugal": "#2E5057",
+    "czech_republic": "#2C3E60",
+    "romania": "#3A3B6B",
+    "hungary": "#6B3D2C",
 }
 _DEFAULT_ACCENT = "#1F4E79"
 
@@ -393,6 +408,11 @@ _COUNTRY_CV_NOTES = {
     "poland": "Keep it concise and skills-first (1-2 pages), ATS and keyword-heavy; Polish tech hiring is largely agency and ATS-driven, so lead with concrete, quantified achievements and exact tool names from the job description, similar to UK norms.",
     "belgium": "Keep it concise, direct, and skills-first (1-2 pages); Belgian tech/data hiring blends Dutch directness with a touch of French-style structure, so stay clear and results-focused without over-explaining.",
     "luxembourg": "Keep it concise and skills-first (1-2 pages); Luxembourg's workforce is highly international and multilingual, so stay clear, ATS-friendly, and results-focused, since many readers may not be native English speakers.",
+    "italy": "Keep it concise and skills-first (1-2 pages); Italian tech/data hiring at multinationals is ATS-first and achievement-driven, with a profile summary that can read slightly warmer and more relationship-oriented than Nordic bluntness, while staying focused on clear, quantified results.",
+    "portugal": "Keep it concise and skills-first (1-2 pages); Portugal's tech/data market is internationally oriented, particularly in Lisbon and Porto, so follow the same ATS-first, achievement-driven norms as Western EU, with an internationally accessible writing style.",
+    "czech_republic": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Prague multinationals follow Western EU ATS-first, achievement-driven norms, so lead with concrete, quantified results and exact technology names from the job description.",
+    "romania": "Keep it concise, ATS-driven, and skills-first (1-2 pages); Romanian tech/data hiring is internationally oriented and competitive, particularly in Bucharest and Cluj, so lead with quantified achievements and precise technology keywords from the job description.",
+    "hungary": "Keep it concise, ATS-first, and skills-first (1-2 pages); Budapest's tech/data market is internationally connected, so follow Western EU achievement-driven norms, leading with quantified results and exact technology names from the job description.",
 }
 _DEFAULT_CV_NOTE = "Follow concise, ATS-first, achievement-driven international CV conventions."
 
@@ -420,6 +440,11 @@ _COUNTRY_CL_NOTES = {
     "poland": "Keep the tone professional, direct, and modest, avoiding overt self-promotion, reflecting Central European practicality, while still staying warm and personable.",
     "belgium": "Keep the tone professional, warm, and moderately formal, blending Dutch directness with a touch of French-style politeness, matching Belgium's multinational business culture.",
     "luxembourg": "Keep the tone professional, warm, and clearly written for an international audience, reflecting Luxembourg's highly multinational and multilingual workforce.",
+    "italy": "Keep the tone professional and genuinely warm, slightly more relationship-oriented than Nordic directness, reflecting Italian business culture, while staying concise, results-focused, and never effusive.",
+    "portugal": "Keep the tone professional, warm, and internationally accessible, reflecting Portugal's outward-looking tech culture, while staying concise and clearly results-focused.",
+    "czech_republic": "Keep the tone professional, direct, and technically precise, reflecting Central European practicality and Prague's internationally oriented business culture, while staying warm and personable.",
+    "romania": "Keep the tone professional, direct, and results-focused, reflecting the internationally oriented nature of Romanian tech hiring, while staying warm and personable rather than stiff.",
+    "hungary": "Keep the tone professional, warm, and clear, reflecting Budapest's internationally connected business culture, while staying modest and results-focused rather than boastful.",
 }
 _DEFAULT_CL_NOTE = "Keep the tone professional, warm, and genuinely human."
 
