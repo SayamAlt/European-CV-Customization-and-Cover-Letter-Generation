@@ -14,7 +14,7 @@
 
 ## SUMMARY
 
-Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles in the Czech Republic.
+Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles at Prague-based multinational technology companies and product teams.
 
 ---
 

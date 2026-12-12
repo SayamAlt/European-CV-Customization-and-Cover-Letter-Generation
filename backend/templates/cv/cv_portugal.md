@@ -14,7 +14,7 @@
 
 ## SUMMARY
 
-Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles in Portugal.
+Data Scientist with 2+ years' experience in machine learning, AI, and data analytics across tech, manufacturing, and industrial domains. Skilled in Python, SQL, Power BI, Scikit-Learn, TensorFlow, PyTorch, and cloud platforms (Azure, AWS, GCP). Seeking Data Scientist, Machine Learning Engineer, and AI Engineer roles in Portugal's internationally-oriented technology ecosystem, particularly in Lisbon and Porto.
 
 ---
 
