@@ -95,6 +95,7 @@ Hindi, Native
 - IBM Data Science Professional Certificate, IBM
 - Statistics with Python Specialization, University of Michigan
 - IBM Applied Data Science Specialization, IBM
+- AI Skills Passport, EY-Microsoft
 
 ---
 
