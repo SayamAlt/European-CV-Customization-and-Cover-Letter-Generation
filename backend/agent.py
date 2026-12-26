@@ -56,6 +56,18 @@ _COUNTRY_DISPLAY_NAMES = {
     "czech_republic": "Czech Republic",
     "romania": "Romania",
     "hungary": "Hungary",
+    "bulgaria": "Bulgaria",
+    "croatia": "Croatia",
+    "cyprus": "Cyprus",
+    "estonia": "Estonia",
+    "greece": "Greece",
+    "iceland": "Iceland",
+    "latvia": "Latvia",
+    "lithuania": "Lithuania",
+    "malta": "Malta",
+    "serbia": "Serbia",
+    "slovakia": "Slovakia",
+    "slovenia": "Slovenia",
 }
 _COUNTRY_FLAGS = {
     "germany": "🇩🇪",
@@ -80,6 +92,18 @@ _COUNTRY_FLAGS = {
     "czech_republic": "🇨🇿",
     "romania": "🇷🇴",
     "hungary": "🇭🇺",
+    "bulgaria": "🇧🇬",
+    "croatia": "🇭🇷",
+    "cyprus": "🇨🇾",
+    "estonia": "🇪🇪",
+    "greece": "🇬🇷",
+    "iceland": "🇮🇸",
+    "latvia": "🇱🇻",
+    "lithuania": "🇱🇹",
+    "malta": "🇲🇹",
+    "serbia": "🇷🇸",
+    "slovakia": "🇸🇰",
+    "slovenia": "🇸🇮",
 }
 
 # One accent color per country for the rendered CV PDF. Deliberately NOT
@@ -125,6 +149,18 @@ _COUNTRY_ACCENT = {
     "czech_republic": "#2C3E60",
     "romania": "#3A3B6B",
     "hungary": "#6B3D2C",
+    "bulgaria": "#4A1E58",
+    "croatia": "#1A4A38",
+    "cyprus": "#6B4A1A",
+    "estonia": "#1A3E4E",
+    "greece": "#1E2E6B",
+    "iceland": "#2A3844",
+    "latvia": "#7A2040",
+    "lithuania": "#1A4E2A",
+    "malta": "#7A4A2A",
+    "serbia": "#3A1E4A",
+    "slovakia": "#2E3E5A",
+    "slovenia": "#1E4850",
 }
 _DEFAULT_ACCENT = "#1F4E79"
 
@@ -413,6 +449,18 @@ _COUNTRY_CV_NOTES = {
     "czech_republic": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Prague multinationals follow Western EU ATS-first, achievement-driven norms, so lead with concrete, quantified results and exact technology names from the job description.",
     "romania": "Keep it concise, ATS-driven, and skills-first (1-2 pages); Romanian tech/data hiring is internationally oriented and highly competitive — Adobe, Oracle, Microsoft, and Amazon all have major engineering teams in Bucharest and Cluj-Napoca — so lead with quantified achievements and precise technology keywords from the job description; position the candidate as a high-calibre engineer, never as a cost-efficient hire.",
     "hungary": "Keep it concise, ATS-first, and skills-first (1-2 pages); Budapest hosts engineering and R&D teams for Google, Apple, Morgan Stanley, and Deutsche Telekom as well as homegrown companies like Prezi and Bitrise, so follow Western EU achievement-driven norms and lead with quantified results and exact technology names from the job description.",
+    "bulgaria": "Keep it concise, ATS-driven, and skills-first (1-2 pages); Sofia's tech market is growing rapidly, with companies like Telerik, Progress Software, and SAP Bulgaria seeking strong ML and data engineering talent; lead with quantified achievements and precise technology keywords, and position the candidate as a high-calibre engineer.",
+    "croatia": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Zagreb's tech sector is maturing with companies like Infinum and Nsoft, and international multinationals hiring in Croatia follow Western EU ATS-first, achievement-driven norms; lead with concrete, quantified results.",
+    "cyprus": "Keep it concise, internationally oriented, and skills-first (1-2 pages); Cyprus's tech and fintech market in Limassol and Nicosia is highly international, so follow ATS-first norms, lead with quantified achievements, and use a clear, internationally accessible writing style.",
+    "estonia": "Keep it concise, technically precise, and skills-first (1-2 pages); Estonia is one of Europe's most digitally advanced nations, with companies like Bolt, Pipedrive, and Wise setting high technical bars; lead with quantified achievements, exact technology names, and reflect Estonia's reputation for digital innovation.",
+    "greece": "Keep it concise, ATS-driven, and skills-first (1-2 pages); Athens-based tech companies like Workable and Skroutz, and international multinationals hiring in Greece, follow Western EU achievement-driven norms; lead with concrete, quantified results and exact technology keywords.",
+    "iceland": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Iceland's small but innovative tech sector includes companies like CCP Games and Tempo (Atlassian); lead with quantified achievements and reflect a quality-focused, innovative approach aligned with Iceland's entrepreneurial culture.",
+    "latvia": "Keep it concise, ATS-friendly, and skills-first (1-2 pages); Riga's tech market includes Scandinavian and German technology firms with Latvian engineering presence; follow Western EU ATS-first, achievement-driven norms and lead with quantified results and precise technology keywords.",
+    "lithuania": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Vilnius is home to major fintech companies including Revolut and Vinted, and international tech companies with Lithuanian engineering teams; lead with quantified achievements, fintech-relevant experience, and exact technology keywords.",
+    "malta": "Keep it concise, internationally oriented, and skills-first (1-2 pages); Malta's English-speaking market includes fintech, iGaming technology, and international tech companies; follow ATS-first, achievement-driven norms and use a clear, professional, internationally accessible writing style.",
+    "serbia": "Keep it concise, ATS-driven, and skills-first (1-2 pages); Belgrade's tech sector includes companies like NCR, Nordeus, Levi9, and Microsoft Serbia; follow Western EU achievement-driven norms, lead with quantified results and exact technology keywords, and position the candidate as a high-calibre engineer.",
+    "slovakia": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Bratislava hosts multinationals including AT&T, Accenture, PwC, and IBM with significant Slovak engineering teams; follow Western EU ATS-first, achievement-driven norms and lead with quantified results and precise technology keywords.",
+    "slovenia": "Keep it concise, technically rigorous, and skills-first (1-2 pages); Ljubljana's tech sector includes companies like Zemanta and Outfit7, and international multinationals; follow Western EU ATS-first, achievement-driven norms and lead with concrete, quantified results and exact technology keywords.",
 }
 _DEFAULT_CV_NOTE = "Follow concise, ATS-first, achievement-driven international CV conventions."
 
@@ -445,6 +493,18 @@ _COUNTRY_CL_NOTES = {
     "czech_republic": "Keep the tone professional, direct, and technically precise, reflecting Central European practicality and Prague's internationally oriented business culture, while staying warm and personable.",
     "romania": "Keep the tone professional, direct, and results-focused, reflecting the internationally oriented nature of Romanian tech hiring; Romania's tech sector is known for strong engineering quality, so position the candidate as a high-calibre engineer rather than a cost play — stay warm and personable rather than stiff.",
     "hungary": "Keep the tone professional, warm, and clear, reflecting Budapest's internationally connected business culture, while staying modest and results-focused rather than boastful.",
+    "bulgaria": "Keep the tone professional, direct, and results-focused, reflecting Sofia's growing tech sector; position the candidate as a high-calibre engineer and stay warm and personable rather than stiff.",
+    "croatia": "Keep the tone professional, warm, and detail-oriented, reflecting Zagreb's quality-driven tech culture, while staying concise and results-focused.",
+    "cyprus": "Keep the tone professional, warm, and internationally accessible, reflecting Cyprus's highly international fintech and tech market, while staying concise and clearly results-focused.",
+    "estonia": "Keep the tone professional, direct, and technically precise, reflecting Estonia's digital-first culture; stay modest and results-focused, letting quantified achievements carry the weight.",
+    "greece": "Keep the tone professional, warm, and technically rigorous, reflecting Greek tech culture's blend of international standards and Mediterranean warmth, while staying concise and clearly results-focused.",
+    "iceland": "Keep the tone professional, innovative, and quality-focused, reflecting Iceland's entrepreneurial tech culture, while staying modest and results-driven rather than boastful.",
+    "latvia": "Keep the tone professional, methodical, and results-driven, reflecting Latvia's pragmatic business culture, while staying warm and personable.",
+    "lithuania": "Keep the tone professional, technically precise, and fintech-aware, reflecting Vilnius's strong fintech ecosystem, while staying warm and results-focused.",
+    "malta": "Keep the tone professional, warm, and internationally accessible, reflecting Malta's English-speaking international business environment, while staying concise and results-focused.",
+    "serbia": "Keep the tone professional, technically rigorous, and results-driven, reflecting Belgrade's strong engineering culture, while staying warm and personable rather than stiff.",
+    "slovakia": "Keep the tone professional, technically precise, and delivery-focused, reflecting Bratislava's multinational tech environment, while staying warm and results-focused.",
+    "slovenia": "Keep the tone professional, quality-focused, and technically rigorous, reflecting Ljubljana's Alpine business culture and high standards, while staying warm and results-driven.",
 }
 _DEFAULT_CL_NOTE = "Keep the tone professional, warm, and genuinely human."
 
